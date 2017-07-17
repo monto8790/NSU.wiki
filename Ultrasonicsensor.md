@@ -68,7 +68,9 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 TAS 설치 및 수정
 --    
 * &Cube(thyme) v1.6.5번에 해당하는 TAS소스코드 사용
+
 ####TAS 설치
+
 * TAS는 설치할 때 linux의 root 권한을 통해 설치해야 함
 * TAS설치파일이 있는 디렉토리에 접근 후 sudo su 명령어를 입력함
 * 디렉토리 내에서 npm install을 입력함
