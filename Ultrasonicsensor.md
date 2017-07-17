@@ -14,7 +14,7 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 
 <img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsnesor1.png" width="200" height="200">
 </img>
-<img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsensor2.png" width="300" height="200">
+<img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsensor2.png" width="400" height="200">
 </img>
 
 
