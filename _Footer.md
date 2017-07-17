@@ -1,0 +1,1 @@
+![](NSU/img/gpiopintable.bmp)
