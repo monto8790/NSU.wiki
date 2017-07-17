@@ -5,4 +5,4 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 
 ### ○ GPIO 핀 테이블
 
- >![gpiopintable](img\gpiopintable.bmp)
+ >![gpiopintable](NSU\img\gpiopintable.bmp)
