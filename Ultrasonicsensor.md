@@ -16,6 +16,8 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 </img>
 <img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsensor2.png" width="300" height="200">
 </img>
+
+
 * 우선 Triger 핀에 10us 정도의 High 신호를 주면 초음파센서는 40khz 펄스를 자동으로 8번을 발생시킴
 * 펄스를 발생시킨 직후에 Echo 핀은 High 되고 반사된 초음파가 감지되었을 때 Echo 핀이 Low 가 됨
 
