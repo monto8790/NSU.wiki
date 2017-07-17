@@ -69,9 +69,35 @@ TAS 설치 및 수정
 --    
 * &Cube(thyme) v1.6.5번에 해당하는 TAS소스코드 사용
 
-#### ㅁㅁ
+#### TAS 설치
 
 * TAS는 설치할 때 linux의 root 권한을 통해 설치해야 함
 * TAS설치파일이 있는 디렉토리에 접근 후 sudo su 명령어를 입력함
 * 디렉토리 내에서 npm install을 입력함
 * 설치가 완료되면 exit 명령어를 통해 root 계정에서 pi계정으로 다시 바꿈
+
+#### TAS Code 수정
+
+* 기존에 만들어진 TAS Code는 serial 통신을 통해 sensor Data를 수신함
+* TAS 디렉토리에서 TAS 메인 소스코드인 app.js 파일을 열어서 수정이 필요함
+* sudo nano ./app.js
+* Ultrasonic sensor는 GPIO를 활용하여 Data를 수신하기 때문에 serial 통신에 해당되는 부분은 주석처리를 함
+
+		var exec = require("child_process").exec;
+		//nodejs에서 파일을 실행시키거나 동작시킬때 쓰는 모듈
+
+		// python 을 통해 ultrasonic sensor 동작 파일을 실행하고  값을 읽어서 &cube에 전달하는 code
+		setInterval(function(){
+			exec('sudo python ultra.py', function(error, stdout, stderr) { 
+		    if(tas_state=='upload') {
+		        for(var i = 0; i < upload_arr.length; i++) {
+		            if(upload_arr[i].id != "timer") {
+		                var cin = {ctname: upload_arr[i].ctname, con: stdout};
+				console.log("SAND : " + JSON.stringify(cin) + ' ---->')
+		                upload_client.write(JSON.stringify(cin)+'<EOF>');
+		                break;
+		            }
+		        }
+		    }
+		});
+		}, 1000);
