@@ -14,7 +14,12 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 
 <img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsnesor1.png" width="200" height="200">
 </img>
-
+<img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsnesor2.png" width="300" height="200">
+</img>
+* 우선 Triger 핀에 10us 정도의 High 신호를 주면 초음파센서는 40khz 펄스를 자동으로 8번을 발생시킴
+* 펄스를 발생시킨 직후에 Echo 핀은 High 되고 반사된 초음파가 감지되었을 때 Echo 핀이 Low 가 됨
+<br></br>
+* Echo 핀이 High 였다가 Low 가 되는데 걸리는 시간을 측정하여서 그 시간을 초음파의 속도/2(즉 58)로 나누면 거리가 나옴
 * 초음파 센서는 초음파를 보내서 반사되어 오는 시간을 측정하여 거리를 계산함 
 * 초음파 센서는 4개의 핀(VCC, Triger, Echo, GND)이 있음 
 * 위에 첨부한 GPIO 핀사진에 NAME(BCM)에 표시된 핀의 이름을 참고하면 됨 
@@ -56,4 +61,5 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 				    print chk0
 		except:
 			gpio.cleanup()
+
 
