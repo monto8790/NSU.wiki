@@ -10,5 +10,5 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 
 ### Ultrasonic sensor (초음파 센서)
 
-<img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsensor1.png" width="500" height="550">
+<img src="https://github.com/monto8790/NSU/blob/master/img/ultrasonicsnesor1.png" width="500" height="550">
 </img>
