@@ -24,36 +24,36 @@ GPIO 핀 활용하여 Ultrasonic sensor 연결하기
 * TAS 디렉토리에서 sudo nano ./ultra.py를 통해 ultrasonic sensor 동작시키기 위한 코드 작성함
 * python ./ultra.py을 입력하여 동작을 확인함
 
-    import RPi.GPIO as gpio
-import time
-gpio.setmode(gpio.BCM)
-trig=24
-echo=23
-chk0=0
-chk1=1
-gpio.setup(trig,gpio.OUT)
-gpio.setup(echo,gpio.IN)
-try:
-		gpio.output(trig,False)
-		time.sleep(0.5)
+		import RPi.GPIO as gpio
+		import time
+		gpio.setmode(gpio.BCM)
+		trig=24
+		echo=23
+		chk0=0
+		chk1=1
+		gpio.setup(trig,gpio.OUT)
+		gpio.setup(echo,gpio.IN)
+		try:
+				gpio.output(trig,False)
+				time.sleep(0.5)
 		
-		gpio.output(trig,True)
-		time.sleep(0.00001)
-		gpio.output(trig,False)
-		while gpio.input(echo)==0:
-			pulse_start=time.time()
-		while gpio.input(echo)==1:
-			pulse_end=time.time()
-		pulse_duration=pulse_end-pulse_start
-		distance=pulse_duration*17000
-		distance=round(distance,2)
-		if distance<400:
-		    if distance <20:	
-			print chk1
-               	    else:
- 	 	        print chk0
-                else:
-		    print chk0
-except:
-	gpio.cleanup()
+				gpio.output(trig,True)
+				time.sleep(0.00001)
+				gpio.output(trig,False)
+				while gpio.input(echo)==0:
+					pulse_start=time.time()
+				while gpio.input(echo)==1:
+					pulse_end=time.time()
+				pulse_duration=pulse_end-pulse_start
+				distance=pulse_duration*17000
+				distance=round(distance,2)
+				if distance<400:
+				    if distance <20:	
+					print chk1
+               			    else:
+		 	 	        print chk0
+		                else:
+				    print chk0
+		except:
+			gpio.cleanup()
 
